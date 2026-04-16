@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandro Khasia — Marketing Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --atlantic-charter: #2A2F40;
+    --olympic-blue: #4A8FE9;
+    --powder-white: #E9F1F5;
+    --bird-bath-blue: #CEE0E6;
+    --wild-caribbean-green: #13CDA2;
+  }
+
+  body {
+    background: var(--atlantic-charter);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'DM Sans', sans-serif;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(74, 143, 233, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(19, 205, 162, 0.08) 0%, transparent 50%);
+  }
+
+  .card {
+    max-width: 900px;
+    width: 100%;
+    background: var(--powder-white);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.3), 0 0 0 1px rgba(74, 143, 233, 0.2);
+    position: relative;
+  }
+
+  /* Top decorative band */
+  .card::before {
+    content: '';
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, var(--atlantic-charter), var(--olympic-blue), var(--wild-caribbean-green), var(--olympic-blue), var(--atlantic-charter));
+  }
+
+  .header {
+    background: var(--atlantic-charter);
+    padding: 44px 52px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 120px;
+    opacity: 0;
+    color: var(--olympic-blue);
+    line-height: 1;
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--powder-white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .title-subtitle {
+    font-size: 13px;
+    color: var(--wild-caribbean-green);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 11px;
+    color: rgba(233, 241, 245, 0.65);
+    letter-spacing: 0.5px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .body {
+    padding: 48px 52px;
+  }
+
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--atlantic-charter);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--olympic-blue);
+    display: inline-block;
+    letter-spacing: 0.5px;
+  }
+
+  /* Professional Summary */
+  .summary-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--atlantic-charter);
+    margin-bottom: 0;
+    font-weight: 300;
+  }
+
+  /* Experience & Education items */
+  .item {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(74, 143, 233, 0.15);
+  }
+
+  .item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    gap: 16px;
+  }
+
+  .item-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--atlantic-charter);
+    letter-spacing: 0.3px;
+  }
+
+  .item-date {
+    font-size: 11px;
+    color: var(--olympic-blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .item-company {
+    font-size: 12px;
+    color: var(--atlantic-charter);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .item-description {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--atlantic-charter);
+    font-weight: 300;
+  }
+
+  .item-description ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+  }
+
+  .item-description li {
+    margin-bottom: 8px;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .item-description li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--wild-caribbean-green);
+    font-size: 6px;
+    top: 6px;
+  }
+
+  /* Skills tags */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    background: var(--bird-bath-blue);
+    border: 1px solid rgba(74, 143, 233, 0.3);
+    border-radius: 2px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--atlantic-charter);
+    letter-spacing: 0.3px;
+    font-weight: 400;
+  }
+
+  /* Two-column layout for Education */
+  .education-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .education-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .item-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--atlantic-charter);
+    padding: 20px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(74, 143, 233, 0.15);
+    font-size: 10px;
+    color: rgba(233, 241, 245, 0.4);
+    letter-spacing: 1px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--wild-caribbean-green);
+    opacity: 0.8;
+  }
+
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .card {
+      box-shadow: none;
+      border-radius: 0;
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <h1 class="name">Alexander Khasia</h1>
+    <div class="title-subtitle">Strategic Project Manager | Growth Marketer | Lecturer</div>
+    <div class="contact-info">
+      <div class="contact-item">📧 alexanderkhasia@gmail.com</div>
+      <div class="contact-item">💼 linkedin.com/in/alexanderkhasia</div>
+      <div class="contact-item">📍 Tbilisi, Georgia</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Professional Summary -->
+    <div class="section">
+      <div class="section-title">Professional Summary</div>
+      <p class="summary-text">Strategic Marketing Professional with over 10 years of expertise in architecting multi-channel campaigns and GTM rollouts. Proven track record of scaling brand presence for diverse portfolios, ranging from local market leaders to multinational enterprises. Proven track record in product positioning, customer segmentation, market research, and omnichannel campaign execution. Expertise in translating complex product features into compelling value propositions that resonate with target audiences. Strong analytical mindset with demonstrated ability to align Product, Sales, and Marketing teams toward shared growth objectives.</p>
+    </div>
+
+    <!-- Core Competencies -->
+    <div class="section">
+      <div class="section-title">Core Competencies</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Product Positioning</span>
+        <span class="skill-tag">Go-to-Market Strategy</span>
+        <span class="skill-tag">Market Research</span>
+        <span class="skill-tag">Customer Segmentation</span>
+        <span class="skill-tag">Omnichannel Campaigns</span>
+        <span class="skill-tag">Product Launch</span>
+        <span class="skill-tag">Value Proposition</span>
+        <span class="skill-tag">Content Strategy</span>
+        <span class="skill-tag">Performance Analytics</span>
+        <span class="skill-tag">Sales Enablement</span>
+        <span class="skill-tag">Account-Based Marketing</span>
+        <span class="skill-tag">SaaS/B2B Marketing</span>
+      </div>
+    </div>
+
+    <!-- Professional Experience -->
+    <div class="section">
+      <div class="section-title">Professional Experience</div>
+
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <div class="item-title">Strategic Project Manager</div>
+            <div class="item-company">BetterFly</div>
+          </div>
+          <div class="item-date">March 2021 - Present</div>
+        </div>
+        <div class="item-description">
+          <ul>
+            <li><strong>Go-to-Market Strategy:</strong> Directed end-to-end execution of integrated marketing campaigns for diverse portfolio (Finance, Real Estate, FMCG), translating complex business goals into customer value propositions and high-converting experiences.</li>
+            <li><strong>Product Positioning & Messaging:</strong> Developed compelling positioning statements and messaging architecture that differentiated products in competitive markets, significantly increasing customer engagement across B2B and B2C segments.</li>
+            <li><strong>Product Launch & Content Strategy:</strong> Managed lifecycle of sales-oriented digital platforms and websites, creating marketing materials (presentations, landing pages, guides) with cross-functional teams to support product adoption.</li>
+            <li><strong>Flagship Achievement:</strong> Spearheaded complete identity transformation and repositioning of Swiss Capital into Scapp, pivoting a 15-year microfinance firm into digital-first entity while maintaining 100% client and partner continuity.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <div class="item-title">Marketing Manager</div>
+            <div class="item-company">Fulcrum Holding</div>
+          </div>
+          <div class="item-date">2018 - 2020</div>
+        </div>
+        <div class="item-description">
+          <ul>
+            <li>Developed and executed comprehensive brand marketing and product positioning strategy for core fintech company, managing GTM rollouts for multiple subsidiary products from concept to launch.</li>
+            <li>Conducted customer research and market segmentation to identify growth opportunities and define target customer profiles for product development.</li>
+            <li>Collaborated with product and UX/UI teams to integrate customer insights into product roadmaps, establishing KPIs and tracking campaign performance against business outcomes.</li>
+            <li>Successfully positioned neyco.io platform for acquisition through strategic marketing initiatives, demonstrating ability to drive measurable business impact.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <div class="item-title">Product Marketing Manager</div>
+            <div class="item-company">adjara.com</div>
+          </div>
+          <div class="item-date">2017 - 2018</div>
+        </div>
+        <div class="item-description">
+          <ul>
+            <li>Managed end-to-end marketing operations including budgeting, GTM strategy, product positioning, and performance analysis for new digital media products.</li>
+            <li>Spearheaded successful product launch of Hotscore.com (live sports platform), achieving 75,000 unique visitors in first month through strategic customer segmentation and targeted acquisition campaigns.</li>
+            <li>Aligned product roadmaps with marketing initiatives by serving as conduit between Product, Sales, and Marketing teams, ensuring departmental alignment toward common goals.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <div class="item-title">Head of Digital Department</div>
+            <div class="item-company">DDB Georgia</div>
+          </div>
+          <div class="item-date">2015 - 2017</div>
+        </div>
+        <div class="item-description">
+          <ul>
+            <li>Established and led digital marketing team delivering integrated online solutions for premier B2B/SaaS client accounts, overseeing omnichannel campaign strategy and execution.</li>
+            <li>Executed cross-channel campaigns (social media, content marketing, PPC/SEM) with strong analytical approach, driving campaign ROI increases of 40-70% per client through data-driven optimization.</li>
+            <li>Served as strategic liaison between clients, creative teams, and media buyers, ensuring campaign objectives aligned with business outcomes and delivered measurable results.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <div class="item-title">SEO Intern</div>
+            <div class="item-company">Carlypso (San Francisco)</div>
+          </div>
+          <div class="item-date">2014</div>
+        </div>
+        <div class="item-description">
+          <p>Executed SEO strategies for Y Combinator-backed startup, driving organic visibility and customer acquisition in fast-paced SaaS environment. Managed link-building campaigns and content optimization to improve search rankings and domain authority.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="education-grid">
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <div class="item-title">Master of International Marketing</div>
+              <div class="item-company">HULT International Business School</div>
+            </div>
+            <div class="item-date">2012 - 2014</div>
+          </div>
+          <div style="font-size: 11px; color: var(--atlantic-charter); margin-top: 8px;">San Francisco Campus</div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <div class="item-title">Bachelor of Business Administration</div>
+              <div class="item-company">University of Georgia</div>
+            </div>
+            <div class="item-date">August 2012</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+  </div>
+</div>
+
+</body>
+</html>
